@@ -1,0 +1,24 @@
+[Unit]
+Description=Dania Baibars reservation system
+After=network.target
+
+[Service]
+Type=simple
+User=dania
+Group=dania
+WorkingDirectory=/opt/dania-reservations
+StateDirectory=dania-reservations
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/dania-reservations/server.py --host 127.0.0.1 --port 3000 --db /var/lib/dania-reservations/bookings.sqlite3
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

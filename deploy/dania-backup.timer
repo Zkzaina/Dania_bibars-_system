@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up Dania Baibars every night at 02:30 Jordan time
+
+[Timer]
+OnCalendar=*-*-* 02:30:00 Asia/Amman
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

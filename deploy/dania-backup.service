@@ -1,0 +1,18 @@
+[Unit]
+Description=Verified daily SQLite snapshot for Dania Baibars
+
+[Service]
+Type=oneshot
+User=dania
+Group=dania
+WorkingDirectory=/opt/dania-reservations
+StateDirectory=dania-reservations
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/dania-reservations/backup.py --daily /var/lib/dania-reservations/bookings.sqlite3 /var/lib/dania-reservations/backups
+TimeoutStartSec=15min
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+Environment=PYTHONDONTWRITEBYTECODE=1
